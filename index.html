@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Quest Ultimate</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e3a8a,#7c3aed);
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+color:white;
+min-height:100vh;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+header{
+padding:20px;
+text-align:center;
+background:rgba(0,0,0,.3);
+backdrop-filter:blur(10px);
+}
+
+header h1{
+font-size:3rem;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+}
+
+.stat{
+background:rgba(255,255,255,.08);
+padding:15px;
+border-radius:15px;
+text-align:center;
+}
+
+.progress{
+width:100%;
+height:25px;
+background:#111;
+border-radius:20px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#22c55e,#3b82f6);
+transition:.5s;
+}
+
+button{
+padding:15px 25px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+font-size:18px;
+font-weight:bold;
+background:linear-gradient(90deg,#3b82f6,#8b5cf6);
+color:white;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.fases{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.fase{
+padding:20px;
+border-radius:15px;
+background:rgba(255,255,255,.08);
+cursor:pointer;
+transition:.3s;
+}
+
+.fase:hover{
+transform:translateY(-5px);
+}
+
+.hidden{
+display:none;
+}
+
+#question{
+font-size:1.4rem;
+margin-bottom:20px;
+}
+
+.answer{
+display:block;
+width:100%;
+margin:10px 0;
+}
+
+.badge{
+font-size:2rem;
+text-align:center;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>🚀 DATA QUEST ULTIMATE</h1>
+<p>Ciência de Dados + Desenvolvimento de Sistemas</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Perfil do Jogador</h2>
+
+<div class="stats">
+
+<div class="stat">
+<h3>Nível</h3>
+<span id="level">1</span>
+</div>
+
+<div class="stat">
+<h3>XP</h3>
+<span id="xp">0</span>
+</div>
+
+<div class="stat">
+<h3>Pontos</h3>
+<span id="score">0</span>
+</div>
+
+<div class="stat">
+<h3>Conquista</h3>
+<span id="medal">🥉</span>
+</div>
+
+</div>
+
+<div class="progress">
+<div id="xpBar" class="progress-bar"></div>
+</div>
+
+</div>
+
+<div id="mapa" class="card">
+
+<h2>🗺️ Mapa de Fases</h2>
+
+<div class="fases">
+
+<div class="fase" onclick="startPhase(1)">📊 Fase 1</div>
+<div class="fase" onclick="startPhase(2)">🧹 Fase 2</div>
+<div class="fase" onclick="startPhase(3)">📈 Fase 3</div>
+<div class="fase" onclick="startPhase(4)">💻 Fase 4</div>
+<div class="fase" onclick="startPhase(5)">🚀 Fase 5</div>
+
+</div>
+
+</div>
+
+<div id="game" class="card hidden">
+
+<h2 id="phaseTitle"></h2>
+
+<p id="question"></p>
+
+<div id="answers"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let xp=0;
+let level=1;
+let score=0;
+
+const fases={
+
+1:{
+title:"Fase 1 - Organização",
+question:"Qual é a primeira parte de um notebook bem organizado?",
+answers:["Introdução","Conclusão","Deploy","Backup"],
+correct:0
+},
+
+2:{
+title:"Fase 2 - Limpeza",
+question:"O que deve ser feito antes da análise?",
+answers:["Excluir tudo","Limpar dados","Criar jogo","Formatar PC"],
+correct:1
+},
+
+3:{
+title:"Fase 3 - Visualização",
+question:"Qual ferramenta ajuda a visualizar dados?",
+answers:["Gráfico","Mouse","Teclado","Driver"],
+correct:0
+},
+
+4:{
+title:"Fase 4 - Desenvolvimento",
+question:"HTML serve para?",
+answers:["Estrutura","Banco","Vídeo","Áudio"],
+correct:0
+},
+
+5:{
+title:"Fase 5 - Final",
+question:"Qual é o objetivo da conclusão?",
+answers:["Resumir resultados","Apagar dados","Instalar software","Jogar"],
+correct:0
+}
+
+};
+
+function startPhase(id){
+
+document.getElementById("game").classList.remove("hidden");
+
+let fase=fases[id];
+
+document.getElementById("phaseTitle").innerText=fase.title;
+document.getElementById("question").innerText=fase.question;
+
+let area=document.getElementById("answers");
+area.innerHTML="";
+
+fase.answers.forEach((ans,index)=>{
+
+let btn=document.createElement("button");
+
+btn.className="answer";
+btn.innerText=ans;
+
+btn.onclick=()=>check(index,fase.correct);
+
+area.appendChild(btn);
+
+});
+
+}
+
+function check(answer,correct){
+
+if(answer===correct){
+
+score+=100;
+xp+=25;
+
+if(xp>=100){
+
+xp=0;
+level++;
+
+}
+
+update();
+
+alert("✅ Correto!");
+
+}else{
+
+alert("❌ Tente novamente!");
+
+}
+
+}
+
+function update(){
+
+document.getElementById("score").innerText=score;
+document.getElementById("xp").innerText=xp;
+document.getElementById("level").innerText=level;
+
+document.getElementById("xpBar").style.width=xp+"%";
+
+let medal="🥉";
+
+if(level>=3) medal="🥈";
+if(level>=5) medal="🥇";
+if(level>=10) medal="💎";
+
+document.getElementById("medal").innerText=medal;
+
+localStorage.setItem("score",score);
+localStorage.setItem("xp",xp);
+localStorage.setItem("level",level);
+
+}
+
+window.onload=()=>{
+
+score=parseInt(localStorage.getItem("score"))||0;
+xp=parseInt(localStorage.getItem("xp"))||0;
+level=parseInt(localStorage.getItem("level"))||1;
+
+update();
+
+};
+
+</script>
+
+</body>
+</html>
